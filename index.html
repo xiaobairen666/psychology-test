@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心理测评 - 测测你的内心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#0f0a1e 0%,#1a1040 50%,#0d1a2e 100%);min-height:100vh;color:#fff;overflow-x:hidden}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:0.3;pointer-events:none;z-index:0}
+.bg-orb-1{width:400px;height:400px;background:#6b4c9a;top:-100px;left:-100px}
+.bg-orb-2{width:300px;height:300px;background:#4a6fa5;bottom:-50px;right:-50px}
+.bg-orb-3{width:200px;height:200px;background:#9b6b9e;top:50%;left:50%}
+.container{max-width:800px;margin:0 auto;padding:20px;position:relative;z-index:1}
+.header{text-align:center;padding:40px 20px}
+.logo{font-size:48px;margin-bottom:10px}
+.title{font-size:32px;font-weight:bold;background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:15px}
+.subtitle{font-size:16px;color:rgba(255,255,255,0.7);line-height:1.6}
+.progress-container{background:rgba(255,255,255,0.1);border-radius:20px;padding:5px;margin:30px 0;position:sticky;top:20px;z-index:100;backdrop-filter:blur(10px)}
+.progress-bar{height:8px;background:linear-gradient(90deg,#a78bfa,#f472b6);border-radius:15px;transition:width 0.5s ease}
+.progress-text{text-align:center;margin-top:10px;font-size:14px;color:rgba(255,255,255,0.7)}
+.test-card{background:rgba(255,255,255,0.05);border-radius:24px;padding:40px;backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);margin-bottom:30px;animation:fadeIn 0.5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.question-category{display:inline-block;padding:6px 16px;background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(244,114,182,0.2));border-radius:20px;font-size:12px;color:#a78bfa;margin-bottom:20px}
+.question-number{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:15px}
+.question-text{font-size:22px;font-weight:600;line-height:1.5;margin-bottom:30px}
+.options{display:flex;flex-direction:column;gap:12px}
+.option{padding:18px 24px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:16px;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:15px}
+.option:hover{background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.5);transform:translateX(5px)}
+.option.selected{background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(244,114,182,0.2));border-color:#a78bfa}
+.option-letter{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0}
+.option.selected .option-letter{background:linear-gradient(135deg,#a78bfa,#f472b6)}
+.option-text{font-size:16px;line-height:1.5}
+.nav-buttons{display:flex;gap:15px;margin-top:30px}
+.btn{flex:1;padding:16px 30px;border-radius:16px;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.3s ease;border:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-prev{background:rgba(255,255,255,0.1);color:#fff}
+.btn-prev:hover{background:rgba(255,255,255,0.2)}
+.btn-next{background:linear-gradient(135deg,#a78bfa,#f472b6);color:#fff}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(167,139,250,0.4)}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none!important}
+.start-screen{text-align:center;padding:60px 20px}
+.start-icon{font-size:80px;margin-bottom:30px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.start-title{font-size:28px;font-weight:bold;margin-bottom:20px;background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.start-desc{font-size:16px;color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto}
+.start-features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.feature{padding:20px;background:rgba(255,255,255,0.05);border-radius:16px;text-align:center}
+.feature-icon{font-size:32px;margin-bottom:10px}
+.feature-text{font-size:14px;color:rgba(255,255,255,0.8)}
+.btn-start{padding:18px 60px;font-size:18px;background:linear-gradient(135deg,#a78bfa,#f472b6);color:#fff;border:none;border-radius:30px;cursor:pointer;font-weight:bold;transition:all 0.3s ease}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(167,139,250,0.4)}
+.result-header{text-align:center;padding:40px 20px}
+.result-score{font-size:100px;font-weight:bold;background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:10px}
+.result-label{font-size:20px;color:rgba(255,255,255,0.7)}
+.result-type{background:rgba(255,255,255,0.1);border-radius:20px;padding:20px 40px;display:inline-block;margin-top:20px}
+.result-type-name{font-size:28px;font-weight:bold;margin-bottom:5px}
+.result-type-desc{font-size:14px;color:rgba(255,255,255,0.7)}
+.result-section{background:rgba(255,255,255,0.05);border-radius:24px;padding:30px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.1)}
+.result-section-title{font-size:18px;font-weight:bold;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.result-section-icon{font-size:24px}
+.chart-bar{display:flex;align-items:center;margin-bottom:15px}
+.chart-label{width:120px;font-size:14px;color:rgba(255,255,255,0.8)}
+.chart-bar-bg{flex:1;height:14px;background:rgba(255,255,255,0.1);border-radius:7px;overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:7px;transition:width 1.2s ease}
+.chart-value{width:50px;text-align:right;font-size:14px;font-weight:bold;color:#a78bfa}
+.result-list{list-style:none}
+.result-list li{padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:flex-start;gap:12px;line-height:1.6}
+.result-list li:last-child{border-bottom:none}
+.result-bullet{color:#a78bfa;font-size:18px;flex-shrink:0}
+.suggestion-card{background:linear-gradient(135deg,rgba(167,139,250,0.1),rgba(244,114,182,0.1));border-radius:20px;padding:25px;margin-bottom:15px;border:1px solid rgba(167,139,250,0.2)}
+.suggestion-title{font-weight:bold;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.suggestion-emoji{font-size:20px}
+.suggestion-content{font-size:15px;color:rgba(255,255,255,0.85);line-height:1.7}
+.advantage-tag{display:inline-block;padding:6px 16px;border-radius:20px;font-size:14px;margin:4px}
+.tag-green{background:rgba(52,211,153,0.2);color:#34d399}
+.tag-yellow{background:rgba(251,191,36,0.2);color:#fbbf24}
+.btn-retest{width:100%;padding:18px;background:linear-gradient(135deg,#a78bfa,#f472b6);color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:30px;transition:all 0.3s ease}
+.btn-retest:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(167,139,250,0.4)}
+.share-tip{text-align:center;margin-top:30px;padding:20px;background:rgba(255,255,255,0.05);border-radius:16px;font-size:14px;color:rgba(255,255,255,0.6)}
+.hidden{display:none!important}
+@media(max-width:768px){.container{padding:15px}.test-card{padding:25px}.question-text{font-size:18px}.start-features{grid-template-columns:1fr}.result-score{font-size:70px}.option-text{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+<div class="container">
+  <div class="header">
+    <div class="logo">&#x1F9E0;</div>
+    <h1 class="title">测测你的内心</h1>
+    <p class="subtitle">专业心理测评 · 30道题深度解析你的性格与情绪</p>
+  </div>
+  <div id="startScreen" class="test-card">
+    <div class="start-screen">
+      <div class="start-icon">&#x2728;</div>
+      <h2 class="start-title">综合心理人格测评</h2>
+      <p class="start-desc">这是一份专业的心理测评问卷，通过30道题目，从5个维度深度分析你的性格特征、情绪模式、人际关系倾向，帮你更好地认识真实的自己。</p>
+      <div class="start-features">
+        <div class="feature"><div class="feature-icon">&#x1F4CA;</div><div class="feature-text">30道专业题目</div></div>
+        <div class="feature"><div class="feature-icon">&#x1F3AF;</div><div class="feature-text">5大维度分析</div></div>
+        <div class="feature"><div class="feature-icon">&#x1F4A1;</div><div class="feature-text">个性化建议</div></div>
+      </div>
+      <button class="btn-start" id="btnStart">开始测评 &#x2192;</button>
+    </div>
+  </div>
+  <div id="testScreen" class="hidden">
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      <div class="progress-text" id="progressText">题目 1 / 30</div>
+    </div>
+    <div class="test-card" id="questionCard">
+      <div class="question-category" id="questionCategory">性格特质</div>
+      <div class="question-number" id="questionNumber">第 1 题</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-prev" id="prevBtn" disabled>&#x2190; 上一题</button>
+      <button class="btn btn-next" id="nextBtn" disabled>下一题 &#x2192;</button>
+    </div>
+  </div>
+  <div id="resultScreen" class="hidden">
+    <div class="result-header">
+      <div class="result-score" id="totalScore">0</div>
+      <div class="result-label">你的综合得分</div>
+      <div class="result-type">
+        <div class="result-type-name" id="typeName">分析中...</div>
+        <div class="result-type-desc" id="typeDesc">...</div>
+      </div>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="result-section-icon">&#x1F4CA;</span>各维度得分</div>
+      <div class="chart-bar"><div class="chart-label">情绪管理</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="bar0" style="width:0%;background:linear-gradient(90deg,#f472b6,#db2777)"></div></div><div class="chart-value" id="val0">0分</div></div>
+      <div class="chart-bar"><div class="chart-label">人际交往</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="bar1" style="width:0%;background:linear-gradient(90deg,#60a5fa,#2563eb)"></div></div><div class="chart-value" id="val1">0分</div></div>
+      <div class="chart-bar"><div class="chart-label">自我认知</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="bar2" style="width:0%;background:linear-gradient(90deg,#a78bfa,#7c3aed)"></div></div><div class="chart-value" id="val2">0分</div></div>
+      <div class="chart-bar"><div class="chart-label">抗压能力</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="bar3" style="width:0%;background:linear-gradient(90deg,#34d399,#059669)"></div></div><div class="chart-value" id="val3">0分</div></div>
+      <div class="chart-bar"><div class="chart-label">成长潜力</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="bar4" style="width:0%;background:linear-gradient(90deg,#fbbf24,#d97706)"></div></div><div class="chart-value" id="val4">0分</div></div>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="result-section-icon">&#x1F50D;</span>深度分析</div>
+      <ul class="result-list" id="analysisList"></ul>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="result-section-icon">&#x1F4A1;</span>个性化建议</div>
+      <div id="suggestionsContainer"></div>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="result-section-icon">&#x2728;</span>你的优势 &amp; 成长空间</div>
+      <div id="strengthsWeaknesses"></div>
+    </div>
+    <button class="btn-retest" id="btnRetest">&#x1F504; 重新测评</button>
+    <div class="share-tip">&#x1F49C; 关注「测测你的内心」，每天一个心理测试，读懂你自己</div>
+  </div>
+</div>
+<script>
+(function(){
+var qs=[
+["情绪管理","当你遇到让你生气的事情时，你通常会怎么做？","深呼吸，冷静下来后再处理",4,"先发泄情绪，事后后悔",1,"压抑情绪，假装没事",2,"找朋友倾诉",3],
+["情绪管理","在压力很大的时候，你一般会？","制定计划，一步步解决",4,"吃零食、刷手机逃避一下",2,"一个人发呆，不知道怎么办",1,"运动或听音乐来放松",3],
+["情绪管理","别人当众批评了你，你的反应是？","表面冷静，私下反思",4,"立刻反驳或解释",2,"表面不在意，内心很难受",1,"虚心接受，当作学习机会",3],
+["情绪管理","你上一次情绪崩溃是什么时候？","很久以前，我已经能很好地管理情绪了",4,"最近，情绪波动比较大",1,"记不清了，我很少让情绪失控",3,"经常，我感觉自己被情绪控制",2],
+["情绪管理","当你感到焦虑时，你最可能做的是？","写日记或冥想，找到焦虑的根源",4,"暴饮暴食或疯狂购物",1,"向身边的人倾诉",3,"刷手机逃避，不去想它",2],
+["情绪管理","你的情绪变化通常持续多久？","很快就能恢复，通常不超过几小时",4,"会持续好几天，影响到生活",1,"一段时间后自动消失",3,"说不准，看情况",2],
+["人际关系","在一个社交场合中，你通常的表现是？","主动和陌生人打招呼",4,"只和认识的人待在一起",2,"观察周围，等待别人来搭话",3,"找个角落玩手机",1],
+["人际关系","当你和朋友发生矛盾时，你会？","主动沟通，尽快解决误会",4,"冷战，等对方先道歉",1,"委屈求全，先认错",2,"假装没事，但心里有疙瘩",3],
+["人际关系","你更倾向于哪种交友方式？","少数知心朋友，深度的连接",4,"很多朋友，广泛社交",3,"一个就好，太多朋友很累",2,"不太需要朋友，一个人也很好",1],
+["人际关系","当朋友向你倾诉烦恼时，你通常会？","认真倾听，给予建议和支持",4,"听着听着就走神了",2,"分享自己类似的经历",3,"不知道怎么回应，尴尬",1],
+["人际关系","你在亲密关系中属于哪种类型？","安全型：信任对方，也给自己空间",4,"焦虑型：总是担心对方不爱自己",1,"回避型：害怕太亲密，保持距离",2,"不确定，需要进一步了解",3],
+["人际关系","你是否会为了维持关系而牺牲自己的需求？","不会，我会平衡双方的需求",4,"经常委屈自己",1,"偶尔会，但不是一直",3,"完全不会，我以自己为中心",2],
+["自我认知","你对自己的了解程度如何？","非常了解，知道自己的优缺点",4,"有一些了解，但还有很多迷茫",3,"不太了解自己",1,"觉得自己很复杂，很难定义",2],
+["自我认知","当别人批评你时，你的反应通常是？","理性分析，有则改之无则加勉",4,"很受伤，陷入自我怀疑",1,"先反驳，维护自己",2,"表面接受，内心不太认同",3],
+["自我认知","你认为自己最大的优点是？","能准确描述（说明自我认知清晰）",4,"善良、有同理心",3,"聪明、有能力",3,"勇敢、有毅力",3],
+["自我认知","你多久进行一次自我反思？","每天睡前都会反思",4,"偶尔，会在一些事情后反思",3,"很少，觉得没什么好想的",1,"遇到挫折时会反思",2],
+["自我认知","你觉得自己的人生主要由什么决定？","自己的选择和努力",4,"命运和运气",1,"环境和机遇",2,"家庭和背景",3],
+["自我认知","你如何看待真实的自己？","接受全部的自己，包括缺点",4,"对自己要求很高，很难满意",2,"有时候觉得自己不够好",3,"不太去想这个问题",1],
+["抗压能力","面对重大挑战时，你的态度是？","迎难而上，相信自己能克服",4,"想逃避或拖延",1,"焦虑不安，但会硬着头皮上",3,"寻求他人帮助",2],
+["抗压能力","当你失败时，你通常会？","总结经验，继续前进",4,"一蹶不振，很久走不出来",1,"短暂难过，然后假装没事",2,"自我反省，寻找原因",3],
+["抗压能力","你处理突发情况的能力如何？","能快速冷静下来，想办法解决",4,"手忙脚乱，不知道怎么办",1,"会紧张，但能应对",3,"需要时间思考，反应较慢",2],
+["抗压能力","当你设定的目标难以实现时，你会？","调整策略，坚持到底",4,"直接放弃",1,"降低目标，或者换个方向",2,"坚持但焦虑，很痛苦",3],
+["抗压能力","在高压环境下（如考试、面试），你的表现会？","超常发挥，压力变成动力",4,"严重失常，无法正常发挥",1,"略有紧张，但影响不大",3,"完全失控，很害怕",2],
+["抗压能力","当生活发生巨大变化时（如搬家、换工作），你通常会？","积极适应，把它当作成长机会",4,"很焦虑，需要很长时间适应",1,"被动接受，随遇而安",3,"抗拒变化，想回到从前",2],
+["成长潜力","你平均每天花多少时间在自我提升上？","2小时以上，持续学习和成长",4,"30分钟到1小时",3,"偶尔想起来就学一学",2,"很少，几乎没有",1],
+["成长潜力","当发现自己的缺点时，你会怎么做？","制定计划，有步骤地改善",4,"接受它，觉得很难改变",2,"想改变但不知道怎么做",3,"否认，觉得这不是缺点",1],
+["成长潜力","你如何看待「走出舒适区」这个概念？","很有必要，成长都在舒适区外",4,"不太认同，舒适区也挺好的",2,"理解，但很少行动",3,"害怕，不想面对未知",1],
+["成长潜力","你通常从什么渠道获得新知识？","系统学习（书籍、课程、系统学习）",4,"短视频、社交媒体碎片化学习",2,"向身边的人请教",3,"很少主动学习",1],
+["成长潜力","你对自己未来3-5年的规划是？","有明确的目标和规划",4,"有一些想法，但不确定",3,"走一步看一步",2,"完全没想过",1],
+["成长潜力","当遇到比自己优秀的人时，你的反应是？","虚心学习，争取进步",4,"嫉妒或自卑",1,"欣赏，但不会想太多",3,"无所谓，不在乎别人",2]
+];
+var dimNames=["情绪管理","人际关系","自我认知","抗压能力","成长潜力"];
+var dimEls=["情绪管理","人际交往","自我认知","抗压能力","成长潜力"];
+var anaData={0:{h:"你的情绪管理能力很强，能够较好地识别和调节自己的情绪，在面对压力和批评时保持冷静，这是一种非常宝贵的心理素质。",m:"你的情绪管理能力中等。有时候你能很好地控制情绪，但在面对强烈刺激时可能会有情绪波动。建议继续练习情绪识别和调节技巧。",l:"你目前在情绪管理方面有一定的挑战。经常被情绪控制，或过度压抑情绪都不是健康的方式。建议从基础的呼吸练习和情绪日记开始。"},1:{h:"你的人际交往能力非常出色。你懂得如何处理矛盾、维系关系，也能在关系中保持自我。你的人缘通常很好，也善于倾听。",m:"你的人际关系处理能力还不错。你有自己的社交方式，但有时候可能会过度付出或过于防备。建议在亲密关系中多表达自己的需求。",l:"你在人际交往中可能感到一些不自在。可能是过度依赖或过度回避亲密关系。建议从小事开始练习表达需求和设立边界。"},2:{h:"你对自己有非常清晰和全面的认识。你知道自己的优缺点，也能够接受真实的自己。这种高度的自我认知是你成长路上重要的财富。",m:"你对自己有一定的了解，但还有一些模糊地带。建议多进行自我反思，尝试记录每天的情绪和想法，慢慢发现自己的模式。",l:"你对自己的认知还不够清晰。可能经常感到迷茫，不知道自己真正想要什么。建议从简单的自我探索开始，比如每天花10分钟写日记。"},3:{h:"你的抗压能力很强。面对挑战和失败，你能够迅速调整心态并继续前进。这种韧性使你能够应对生活中的各种不确定性。",m:"你的抗压能力尚可，但在极端压力下可能会有较大波动。建议学习一些压力管理技巧，如正念冥想和认知重构。",l:"你面对压力时可能会感到力不从心。逃避或放弃是常见的反应。建议从小目标开始，逐步建立自信和韧性。"},4:{h:"你拥有极强的成长心态。你持续学习、善于反思，主动走出舒适区。你相信努力可以改变未来，这种心态会推动你不断进步。",m:"你有成长的意愿，但行动力有时不足。建议设定更具体的学习目标，并找到适合自己的学习方法。",l:"你目前可能处于一个相对停滞的阶段，对自我提升的动力不强。建议先找到自己真正感兴趣的方向，兴趣是最好的动力。"}};
+var sugData={0:[["每日正念冥想","每天花10分钟做呼吸练习或正念冥想，这能显著提升你的情绪调节能力。"],["情绪日记法","每晚睡前记录3件让你感恩的事，以及1件让你情绪波动的事。长期坚持能帮你识别情绪触发点。"],["运动释放法","每周进行3次有氧运动（跑步、游泳、瑜伽），运动是天然的抗焦虑药物。"]],1:[["非暴力沟通","学习非暴力沟通（NVC）技巧：用「观察-感受-需求-请求」的框架表达自己，避免指责和防御。"],["设立健康边界","学会说「不」。健康的边界不是疏远，而是让关系更持久。从小事开始练习拒绝。"],["主动社交练习","每周尝试和一个人进行深度对话，不仅仅是寒暄，而是真正了解对方的想法和感受。"]],2:[["MBTI与九型人格","通过专业的人格测试（MBTI、九型人格等）来了解自己的性格倾向和天赋。"],["价值观澄清","思考「如果没有金钱限制，我想做什么？」这个问题能帮助你发现真正重要的东西。"],["寻求反馈","定期向信任的朋友或同事询问他们对你的看法，他人的视角能帮你发现盲点。"]],3:[["SMART目标法","将大目标分解为具体的、可衡量的小目标，每完成一个都会增强你的成就感和自信。"],["重构失败观","把失败重新定义为「学习机会」和「数据反馈」，而不是对自我价值的否定。"],["压力应急预案","预先想好当你感到压力大时，可以求助的3个人和可以做的3件事，建立自己的支持系统。"]],4:[["主题阅读法","每季度选择一个主题进行深入阅读（如心理学、理财、沟通），建立系统性知识而非碎片化信息。"],["舒适区扩展练习","每周做一件让你稍微不舒服的小事：主动和陌生人说话、尝试新餐厅、发表一个观点等。"],["成长追踪表","用表格记录每月在各个维度的进步，即使是微小变化。看得见的进步会激励你继续前进。"]]};
+var cur=0,answers=[],dimScores=[0,0,0,0,0];
+document.getElementById("btnStart").onclick=function(){document.getElementById("startScreen").classList.add("hidden");document.getElementById("testScreen").classList.remove("hidden");renderQ()};
+document.getElementById("prevBtn").onclick=function(){if(cur>0){cur--;renderQ()}};
+document.getElementById("nextBtn").onclick=function(){if(cur<qs.length-1){cur++;renderQ()}else{showR()}};
+document.getElementById("btnRetest").onclick=function(){cur=0;answers=[];dimScores=[0,0,0,0,0];document.getElementById("resultScreen").classList.add("hidden");document.getElementById("startScreen").classList.remove("hidden")};
+function renderQ(){var q=qs[cur];document.getElementById("progressBar").style.width=Math.round(((cur+1)/qs.length)*100)+"%";document.getElementById("progressText").textContent="题目 "+(cur+1)+" / "+qs.length;document.getElementById("questionCategory").textContent=q[0];document.getElementById("questionNumber").textContent="第 "+(cur+1)+" 题";document.getElementById("questionText").textContent=q[1];var html="";var lets=["A","B","C","D"];for(var i=0;i<4;i++){var sel=answers[cur]===i?"selected":"";html+='<div class="option '+sel+'" onclick="selOpt('+i+')"><div class="option-letter">'+lets[i]+'</div><div class="option-text">'+q[i*2+2]+'</div></div>'}document.getElementById("optionsContainer").innerHTML=html;document.getElementById("prevBtn").disabled=cur===0;document.getElementById("nextBtn").disabled=answers[cur]===undefined;document.getElementById("nextBtn").textContent=cur===qs.length-1?"查看结果 \u2192":"下一题 \u2192"}
+window.selOpt=function(i){answers[cur]=i;dimScores[cur%5]+=qs[cur][i*2+3];renderQ()};
+function showR(){document.getElementById("testScreen").classList.add("hidden");document.getElementById("resultScreen").classList.remove("hidden");var total=dimScores.reduce(function(a,b){return a+b},0);var pct=Math.round((total/(qs.length*4))*100);document.getElementById("totalScore").textContent=pct;var tn,td;if(pct>=85){tn="心理健康达人";td="你的心理状态非常健康，各方面发展均衡，是人群中的佼佼者"}else if(pct>=70){tn="成长型人格";td="你具备良好的心理素质，有很大的成长空间，继续保持"}else if(pct>=55){tn="潜力待发掘";td="你正在成长的路上，有些方面需要重点加强"}else{tn="值得关注的你";td="建议从今天开始关注自己的内心世界，踏出改变的第一步"}document.getElementById("typeName").textContent=tn;document.getElementById("typeDesc").textContent=td;for(var di=0;di<5;di++){var sc=dimScores[di];var p=Math.round((sc/24)*100);document.getElementById("val"+di).textContent=sc+"分";setTimeout(function(di2,sc2,p2){document.getElementById("bar"+di2).style.width=p2+"%"},100+di*80,di,sc,p)}var anaHtml="";for(var i=0;i<5;i++){var pct2=(dimScores[i]/24)*100;var lv=pct2>=75?"h":(pct2>=50?"m":"l");anaHtml+="<li><span class='result-bullet'>&#9658;</span><span>"+anaData[i][lv]+"</span></li>"}document.getElementById("analysisList").innerHTML=anaHtml;var sorted=dimScores.map(function(sc,i){return{sc:sc,i:i}}).sort(function(a,b){return a.sc-b.sc});var sugHtml="";for(var j=0;j<2;j++){var idx=sorted[j].i;var sds=sugData[idx];for(var k=0;k<sds.length;k++){sugHtml+='<div class="suggestion-card"><div class="suggestion-title">'+sds[k][0]+'（'+dimEls[idx]+'）</div><div class="suggestion-content">'+sds[k][1]+'</div></div>'}}document.getElementById("suggestionsContainer").innerHTML=sugHtml;var swHtml="<div style='margin-bottom:20px'><div style='font-weight:bold;margin-bottom:12px'>你的优势</div>";for(var i=0;i<5;i++){if((dimScores[i]/24)>=0.7){swHtml+='<span class="advantage-tag tag-green">'+dimEls[i]+' ('+dimScores[i]+'分)</span> '}}swHtml+="</div><div><div style='font-weight:bold;margin-bottom:12px'>成长空间</div>";for(var i=0;i<5;i++){if((dimScores[i]/24)<0.6){swHtml+='<span class="advantage-tag tag-yellow">'+dimEls[i]+' ('+dimScores[i]+'分)</span> '}}swHtml+="</div>";document.getElementById("strengthsWeaknesses").innerHTML=swHtml}})();
+</script>
+</body>
+</html>
